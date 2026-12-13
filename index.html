@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gửi Nguyễn Thị Mỹ Duyên | 24.12 🎄❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b132b;
+      --bg-mid: #1c2541;
+      --accent-red: #e63946;
+      --accent-gold: #ffd166;
+      --accent-pink: #ff758f;
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: radial-gradient(circle at top, #1b2845 0%, #0f172a 55%, #070b14 100%);
+      color: #fff;
+      min-height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Canvas tuyết rơi & pháo hoa */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Đèn Noel lấp lánh trên cùng */
+    .fairy-lights {
+      position: fixed;
+      top: -6px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .light-bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 45% 45%;
+      background: var(--accent-gold);
+      box-shadow: 0 0 12px var(--accent-gold), 0 0 24px var(--accent-gold);
+      animation: twinkle 1.6s infinite alternate ease-in-out;
+    }
+
+    .light-bulb:nth-child(2n) {
+      background: #ff4d6d;
+      box-shadow: 0 0 12px #ff4d6d, 0 0 24px #ff4d6d;
+      animation-delay: 0.5s;
+    }
+
+    .light-bulb:nth-child(3n) {
+      background: #4cc9f0;
+      box-shadow: 0 0 12px #4cc9f0, 0 0 24px #4cc9f0;
+      animation-delay: 1s;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Nút bật tắt nhạc */
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 18px;
+      z-index: 20;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: transform 0.2s;
+    }
+
+    .music-btn:hover { transform: scale(1.08); }
+    .music-btn.playing { animation: spinSlow 6s linear infinite; }
+    @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+
+    /* Container chính */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 90%;
+      max-width: 460px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.05);
+      transition: all 0.5s ease;
+    }
+
+    .stage {
+      display: none;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .stage.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.15);
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      color: var(--accent-gold);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    h1, .script-font {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+    }
+
+    .name-highlight {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 7vw, 2.6rem);
+      color: var(--accent-gold);
+      text-shadow: 0 0 18px rgba(255, 209, 102, 0.45);
+      margin: 6px 0 14px;
+      line-height: 1.2;
+    }
+
+    p.message {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 18px;
+    }
+
+    .highlight-pink {
+      color: #ff9ebb;
+      font-weight: 700;
+    }
+
+    /* Hộp quà Stage 1 */
+    .gift-box {
+      font-size: 84px;
+      cursor: pointer;
+      display: inline-block;
+      margin: 14px 0 18px;
+      filter: drop-shadow(0 0 20px rgba(230, 57, 70, 0.6));
+      animation: bounceGift 1.8s infinite ease-in-out;
+      user-select: none;
+    }
+
+    @keyframes bounceGift {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.06); }
+    }
+
+    /* Nút bấm chung */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border: none;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff4d6d, #e63946);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(230, 57, 70, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(230, 57, 70, 0.6);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd166, #f4a261);
+      color: #1d1e2c;
+      box-shadow: 0 8px 22px rgba(255, 209, 102, 0.4);
+    }
+
+    /* Bánh kem sinh nhật tương tác */
+    .cake-container {
+      position: relative;
+      width: 160px;
+      height: 150px;
+      margin: 12px auto 20px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cake-base {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 136px;
+      height: 54px;
+      background: linear-gradient(to bottom, #ff8fa3, #ff4d6d);
+      border-radius: 12px 12px 16px 16px;
+      box-shadow: 0 6px 0 #c9184a;
+    }
+
+    .cake-top {
+      position: absolute;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 106px;
+      height: 42px;
+      background: linear-gradient(to bottom, #fff0f3, #ffb3c1);
+      border-radius: 12px 12px 8px 8px;
+    }
+
+    .icing {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 14px;
+      background: #fff;
+      border-radius: 12px 12px 20px 20px;
+    }
+
+    .candle {
+      position: absolute;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 36px;
+      background: repeating-linear-gradient(45deg, #ffd166, #ffd166 5px, #fff 5px, #fff 10px);
+      border-radius: 4px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(circle at 50% 70%, #fff 10%, #ffd166 50%, #ff6b00 95%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 18px #ffd166, 0 0 32px #ff6b00;
+      animation: flicker 0.3s infinite alternate;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .flame.blown {
+      opacity: 0;
+      transform: translateX(-50%) scale(0);
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+    }
+
+    .smoke-hint {
+      font-size: 13px;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      animation: pulseText 1.5s infinite;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    /* Khu vực nút tỏ tình */
+    .confess-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      min-height: 60px;
+      position: relative;
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      position: relative;
+      z-index: 15;
+    }
+
+    .tease-text {
+      font-size: 13.5px;
+      color: var(--accent-gold);
+      min-height: 22px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    /* Màn hình đồng ý */
+    .heart-big {
+      font-size: 64px;
+      animation: heartBeat 1.1s infinite;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.14); }
+    }
+
+    .signature {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.22);
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .signature strong {
+      color: var(--accent-gold);
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      display: block;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- Dây đèn Noel -->
+  <div class="fairy-lights">
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+  </div>
+
+  <!-- Nút bật/tắt nhạc hộp nhạc -->
+  <button class="music-btn" id="musicBtn" title="Bật/Tắt nhạc">🎵</button>
+
+  <div class="card" id="mainCard">
+
+    <!-- STAGE 1: Mở quà -->
+    <div class="stage active" id="stage1">
+      <div class="badge">🎄 Special Day • 24 / 12 🎂</div>
+      <div class="name-highlight">Nguyễn Thị Mỹ Duyên</div>
+      <p class="message">
+        Ngoài kia phố xá đã lên đèn đón Giáng Sinh.<br>
+        Còn ở đây có một món quà nhỏ được gói ghém bằng tất cả sự chân thành, chỉ chờ <strong>Mỹ Duyên</strong> mở ra thôi...
+      </p>
+      <div class="gift-box" id="openGiftBtn" title="Chạm để mở quà">🎁</div>
+      <br>
+      <button class="btn btn-gold" onclick="openGift()">Chạm để mở quà ✨</button>
+    </div>
+
+    <!-- STAGE 2: Chúc mừng sinh nhật & Noel -->
+    <div class="stage" id="stage2">
+      <div class="badge">✨ Chúc Mừng Sinh Nhật & Giáng Sinh ✨</div>
+      <div class="name-highlight">Gửi cô gái 24/12</div>
+      <p class="message">
+        Thế giới có thêm một phép màu vào đêm Giáng Sinh ngày em ra đời, còn anh có thêm một lý do để mỉm cười mỗi ngày kể từ khi gặp em.
+      </p>
+      <p class="message">
+        Chúc <span class="highlight-pink">Mỹ Duyên</span> tuổi mới luôn xinh đẹp, rạng rỡ như ánh đèn đêm Noel và bình yên trong từng khoảnh khắc.
+      </p>
+      <button class="btn btn-primary" onclick="goToStage(3)">Nhận bánh sinh nhật nè 🎂</button>
+    </div>
+
+    <!-- STAGE 3: Thổi nến ước nguyện -->
+    <div class="stage" id="stage3">
+      <div class="badge">🎂 Điều ước tuổi mới</div>
+      <p class="message">
+        Nhắm mắt lại và ước một điều thật đẹp cho năm mới của em đi nhé.<br>
+        Sau đó, chạm vào ngọn nến để thổi tắt nào!
+      </p>
+
+      <div class="cake-container" onclick="blowCandle()">
+        <div class="candle">
+          <div class="flame" id="candleFlame"></div>
+        </div>
+        <div class="cake-top"><div class="icing"></div></div>
+        <div class="cake-base"></div>
+      </div>
+
+      <div class="smoke-hint" id="candleHint">👆 Chạm vào chiếc bánh để thổi nến</div>
+      <button class="btn btn-gold" id="afterCandleBtn" style="display: none;" onclick="goToStage(4)">
+        Nghe anh nói một bí mật 💌
+      </button>
+    </div>
+
+    <!-- STAGE 4: Lời tỏ tình -->
+    <div class="stage" id="stage4">
+      <div class="badge">💌 Một lời thật lòng</div>
+      <div class="name-highlight" style="font-size: 2rem;">Mỹ Duyên à...</div>
+      <p class="message">
+        Anh không biết điều ước lúc nãy của em là gì. Nhưng điều ước lớn nhất của anh trong mùa Giáng Sinh năm nay, chỉ có một:
+      </p>
+      <p class="message" style="font-size: 17px; font-weight: 700; color: #ffd166;">
+        "Làm người yêu anh nhé? Để từ Noel này trở đi, sinh nhật nào của em cũng có anh bên cạnh nắm tay và chúc mừng."
+      </p>
+
+      <div class="confess-actions" id="btnGroup">
+        <button class="btn btn-primary" id="yesBtn" onclick="acceptLove()">Em đồng ý ❤️</button>
+        <button class="btn btn-no" id="noBtn">Để suy nghĩ đã 🙈</button>
+      </div>
+      <div class="tease-text" id="teaseText"></div>
+    </div>
+
+    <!-- STAGE 5: Khi nàng gật đầu -->
+    <div class="stage" id="stage5">
+      <div class="heart-big">💖</div>
+      <div class="name-highlight">Cảm ơn em, Mỹ Duyên!</div>
+      <p class="message">
+        Đây chính là món quà Giáng Sinh tuyệt vời nhất mà anh từng có.<br>
+        Từ hôm nay, thế giới của anh chính thức có thêm danh xưng <span class="highlight-pink">"người yêu của Mỹ Duyên"</span> rồi nhé!
+      </p>
+      <p class="message">
+        Chúc mừng sinh nhật công chúa của anh. Tối nay cho phép anh được đón em đi dạo phố Noel và ôm em thật chặt nhé! 🎄🥂
+      </p>
+      <div class="signature">
+        Mãi thương em,
+        <strong>[Tên của bạn]</strong>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ==========================================
+       1. HIỆU ỨNG TUYẾT RƠI & TRÁI TIM BAY
+       ========================================== */
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    let heartMode = false;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const flakes = Array.from({ length: 85 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3.2 + 1.2,
+      speedY: Math.random() * 1.2 + 0.5,
+      speedX: Math.random() * 0.6 - 0.3,
+      opacity: Math.random() * 0.7 + 0.3
+    }));
+
+    const confettiParticles = [];
+
+    function spawnBurst(count = 60) {
+      const colors = ['#ffd166', '#ff4d6d', '#ff8fa3', '#ffffff', '#4cc9f0'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        confettiParticles.push({
+          x: width / 2,
+          y: height / 2,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        });
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Tuyết hoặc trái tim nhỏ
+      for (const f of flakes) {
+        f.y += f.speedY;
+        f.x += f.speedX;
+        if (f.y > height) { f.y = -10; f.x = Math.random() * width; }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+
+        ctx.save();
+        ctx.globalAlpha = f.opacity;
+        if (heartMode && Math.random() > 0.4) {
+          ctx.fillStyle = '#ff758f';
+          ctx.font = `${f.r * 4.5}px serif`;
+          ctx.fillText('❤', f.x, f.y);
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Pháo hoa giấy
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12;
+        p.life -= 0.015;
+        if (p.life <= 0) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    /* ==========================================
+       2. HỘP NHẠC HAPPY BIRTHDAY (WEB AUDIO API)
+       Không cần link mp3 ngoài, chạy mượt 100%
+       ========================================== */
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+    const musicBtn = document.getElementById('musicBtn');
+
+    const melody = [
+      [392.00, 0.35], [392.00, 0.25], [440.00, 0.6], [392.00, 0.6], [523.25, 0.6], [493.88, 1.1],
+      [392.00, 0.35], [392.00, 0.25], [440.00, 0.6], [392.00, 0.6], [587.33, 0.6], [523.25, 1.1],
+      [392.00, 0.35], [392.00, 0.25], [783.99, 0.6], [659.25, 0.6], [523.25, 0.6], [493.88, 0.6], [440.00, 1.0],
+      [698.46, 0.35], [698.46, 0.25], [659.25, 0.6], [523.25, 0.6], [587.33, 0.6], [523.25, 1.3]
+    ];
+
+    function playNote(freq, duration) {
+      if (!audioCtx || !isPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration + 0.3);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration + 0.35);
+    }
+
+    let noteIndex = 0;
+    function loopMelody() {
+      if (!isPlaying) return;
+      const [freq, dur] = melody[noteIndex];
+      playNote(freq, dur);
+      noteIndex = (noteIndex + 1) % melody.length;
+      const extraPause = noteIndex === 0 ? 1200 : 0;
+      melodyTimer = setTimeout(loopMelody, dur * 850 + extraPause);
+    }
+
+    function startMusic() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      isPlaying = true;
+      musicBtn.style.display = 'flex';
+      musicBtn.classList.add('playing');
+      musicBtn.textContent = '🎵';
+      clearTimeout(melodyTimer);
+      loopMelody();
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        isPlaying = false;
+        clearTimeout(melodyTimer);
+        musicBtn.classList.remove('playing');
+        musicBtn.textContent = '🔇';
+      } else {
+        startMusic();
+      }
+    });
+
+    /* ==========================================
+       3. CHUYỂN CẢNH & TƯƠNG TÁC
+       ========================================== */
+    function goToStage(num) {
+      document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+      document.getElementById('stage' + num).classList.add('active');
+    }
+
+    document.getElementById('openGiftBtn').addEventListener('click', openGift);
+
+    function openGift() {
+      startMusic();
+      spawnBurst(45);
+      goToStage(2);
+    }
+
+    let candleBlown = false;
+    function blowCandle() {
+      if (candleBlown) return;
+      candleBlown = true;
+      document.getElementById('candleFlame').classList.add('blown');
+      document.getElementById('candleHint').textContent = '✨ Điều ước của Mỹ Duyên chắc chắn sẽ thành sự thật! ✨';
+      document.getElementById('afterCandleBtn').style.display = 'inline-flex';
+      spawnBurst(65);
+    }
+
+    /* ==========================================
+       4. NÚT "ĐỂ SUY NGHĨ" NÉ CỰC ĐÁNG YÊU
+       ========================================== */
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const teaseText = document.getElementById('teaseText');
+    const teaseMessages = [
+      'Ơ kìa, đêm Noel lạnh lắm, đừng bắt anh đợi lâu mà! 🥺',
+      'Bấm nhầm nút rồi công chúa Mỹ Duyên ơi! 👉',
+      'Nút "Em đồng ý" màu đỏ đẹp hơn kìa! ❤️',
+      'Thử lại đi nào, trái tim anh đang đập nhanh lắm rồi nè...',
+      'Chạy đi đâu được khỏi tình cảm của anh chứ 😜'
+    ];
+    let dodgeCount = 0;
+
+    function dodgeButton(e) {
+      if (e) e.preventDefault();
+      dodgeCount++;
+
+      // Cho nút "Đồng ý" to dần lên một chút để tăng sức thuyết phục
+      const scale = Math.min(1 + dodgeCount * 0.08, 1.45);
+      yesBtn.style.transform = `scale(${scale})`;
+
+      // Đổi vị trí ngẫu nhiên trong phạm vi an toàn
+      const maxX = 110;
+      const maxY = 80;
+      const randX = (Math.random() * 2 - 1) * maxX;
+      const randY = (Math.random() * 2 - 1) * maxY;
+
+      noBtn.style.transform = `translate(${randX}px, ${randY}px)`;
+      teaseText.textContent = teaseMessages[dodgeCount % teaseMessages.length];
+    }
+
+    noBtn.addEventListener('mouseenter', dodgeButton);
+    noBtn.addEventListener('touchstart', dodgeButton);
+    noBtn.addEventListener('click', dodgeButton);
+
+    function acceptLove() {
+      heartMode = true;
+      spawnBurst(120);
+      setTimeout(() => spawnBurst(90), 400);
+      goToStage(5);
+    }
+  </script>
+</body>
+</html>
